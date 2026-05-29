@@ -64,7 +64,7 @@ const projects = [
     image: IMAGES.projectBadminton,
     stack: ['React Native', 'JavaScript', 'Laravel'],
     liveDemo: '#',
-    github: 'https://github.com/Hira-pysch',
+    github: 'https://github.com/Hira-pysch/badminton-booking-app',
   },
   {
     title: 'Portfolio Website',
@@ -73,7 +73,7 @@ const projects = [
     image: IMAGES.projectPortfolio,
     stack: ['React', 'Tailwind CSS', 'Framer Motion'],
     liveDemo: '#',
-    github: 'https://github.com/Hira-pysch',
+    github: 'https://github.com/Hira-pysch/portfolio-website',
   },
 ]
 
