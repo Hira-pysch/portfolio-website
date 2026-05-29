@@ -780,7 +780,7 @@ function App() {
 
       <footer className="border-t border-white/5 py-8 text-center text-slate-500 text-sm uppercase tracking-[0.3em] z-10 relative">
         <p className="font-display text-lg text-slate-400 tracking-[0.4em] mb-2">HIRA</p>
-        <p>Student Developer · {new Date().getFullYear()}</p>
+        <p>ALL RIGHTS RESERVED TO TONI PROVZ · {new Date().getFullYear()}</p>
       </footer>
     </div>
   )
