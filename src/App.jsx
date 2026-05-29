@@ -28,14 +28,19 @@ const SOCIAL = {
   github: 'https://github.com/Hira-pysch',
   email: 'mailto:shinjilabs@email.com',
 }
-
 const orbitSkills = [
-  { name: 'HTML', icon: Code2, orbitR: '175px', speed: '22s', delay: '0s', size: '80px' },
-  { name: 'CSS', icon: Palette, orbitR: '175px', speed: '22s', delay: '-3.7s', size: '80px' },
-  { name: 'JavaScript', icon: Code2, orbitR: '175px', speed: '22s', delay: '-7.3s', size: '88px' },
-  { name: 'React Native', icon: Smartphone, orbitR: '215px', speed: '28s', delay: '-2s', size: '92px' },
-  { name: 'C#', icon: Code2, orbitR: '215px', speed: '28s', delay: '-9s', size: '76px' },
-  { name: 'Java', icon: BookOpen, orbitR: '215px', speed: '28s', delay: '-16s', size: '80px' },
+  // Inner orbit (4 skills — 22s ÷ 4 = 5.5s apart)
+  { name: 'HTML',         icon: Code2,      orbitR: '175px', speed: '22s', delay: '0s',      size: '80px' },
+  { name: 'CSS',          icon: Palette,    orbitR: '175px', speed: '22s', delay: '-5.5s',   size: '80px' },
+  { name: 'JavaScript',   icon: Code2,      orbitR: '175px', speed: '22s', delay: '-11s',    size: '88px' },
+  { name: 'Tailwind',     icon: Palette,    orbitR: '175px', speed: '22s', delay: '-16.5s',  size: '80px' },
+
+  // Outer orbit (5 skills — 28s ÷ 5 = 5.6s apart)
+  { name: 'React Native', icon: Smartphone, orbitR: '215px', speed: '28s', delay: '0s',      size: '92px' },
+  { name: 'C#',           icon: Code2,      orbitR: '215px', speed: '28s', delay: '-5.6s',   size: '76px' },
+  { name: 'Java',         icon: BookOpen,   orbitR: '215px', speed: '28s', delay: '-11.2s',  size: '80px' },
+  { name: 'Laravel',      icon: Code2,      orbitR: '215px', speed: '28s', delay: '-16.8s',  size: '84px' },
+  { name: 'PHP',          icon: Code2,      orbitR: '215px', speed: '28s', delay: '-22.4s',  size: '76px' },
 ]
 
 const interests = [
@@ -57,7 +62,7 @@ const projects = [
     tag: 'Mobile Application',
     desc: 'A booking system for scheduling badminton courts and managing reservations with a clean UI, sports-friendly flow, and practical booking logic.',
     image: IMAGES.projectBadminton,
-    stack: ['React Native', 'JavaScript', 'Mobile UI'],
+    stack: ['React Native', 'JavaScript', 'Laravel'],
     liveDemo: '#',
     github: 'https://github.com/Hira-pysch',
   },
@@ -154,224 +159,114 @@ function SlashDivider() {
 const portraitSize =
   'w-64 h-[380px] sm:w-72 sm:h-[420px] md:w-80 md:h-[460px]'
 
-function ZangetsuSword() {
-  return (
-    <svg
-      viewBox="0 0 360 360"
-      className="sword-glow w-40 sm:w-48 md:w-56 lg:w-64 h-auto relative z-10"
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id="bladeDark" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#475569" />
-          <stop offset="50%" stopColor="#1e293b" />
-          <stop offset="100%" stopColor="#0f172a" />
-        </linearGradient>
-        <linearGradient id="bladeLight" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#94a3b8" />
-          <stop offset="100%" stopColor="#334155" />
-        </linearGradient>
-        <linearGradient id="edgeShine" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#f8fafc" />
-          <stop offset="100%" stopColor="#cbd5e1" />
-        </linearGradient>
-        <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="orangeGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="crossAura" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="12" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Ambient cross glow (behind everything) */}
-      <ellipse cx="180" cy="180" rx="90" ry="90" fill="rgba(34, 211, 238, 0.12)" filter="url(#crossAura)" />
-      <ellipse cx="180" cy="180" rx="70" ry="70" fill="rgba(249, 115, 22, 0.1)" filter="url(#crossAura)" />
-
-      {/* ═══ Katana — extended top-left to bottom-right ═══ */}
-      <g filter="url(#cyanGlow)">
-        {/* Edge glow layer */}
-        <path
-          d="M 122 52 L 318 328"
-          fill="none"
-          stroke="#22d3ee"
-          strokeWidth="6"
-          strokeLinecap="round"
-          opacity="0.35"
-        />
-        <path
-          d="M 108 72
-             L 120 58
-             L 142 78
-             L 318 308
-             L 332 332
-             L 308 342
-             L 294 318
-             L 118 88
-             Z"
-          fill="url(#bladeLight)"
-          stroke="#64748b"
-          strokeWidth="1"
-        />
-        <path
-          d="M 120 58 L 318 308"
-          fill="none"
-          stroke="url(#edgeShine)"
-          strokeWidth="2.5"
-        />
-        <circle cx="114" cy="64" r="18" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
-        <circle cx="114" cy="64" r="12" fill="none" stroke="#475569" strokeWidth="1" />
-        <path d="M 100 42 L 126 42 L 122 72 L 106 72 Z" fill="#334155" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line
-            key={`k-${i}`}
-            x1={102 + i * 4}
-            y1={44}
-            x2={124 - i * 4}
-            y2={70}
-            stroke="#64748b"
-            strokeWidth="0.8"
-            opacity="0.6"
+  function ZangetsuSword() {
+    return (
+      <svg
+        viewBox="0 0 200 500"
+        className="sword-glow w-32 sm:w-36 md:w-40 h-auto relative z-10"
+        aria-hidden
+      >
+        <defs>
+          <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#0f172a" />
+            <stop offset="40%" stopColor="#94a3b8" />
+            <stop offset="60%" stopColor="#f8fafc" />
+            <stop offset="100%" stopColor="#334155" />
+          </linearGradient>
+          <linearGradient id="handleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1e293b" />
+            <stop offset="50%" stopColor="#64748b" />
+            <stop offset="100%" stopColor="#1e293b" />
+          </linearGradient>
+          <filter id="bladeGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="ringGlow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+  
+        {/* ── BLADE ── */}
+        <g filter="url(#bladeGlow)">
+          {/* blade glow line */}
+          <line x1="100" y1="20" x2="100" y2="320"
+            stroke="#22d3ee" strokeWidth="4" opacity="0.2" strokeLinecap="round"/>
+          {/* main blade shape */}
+          <path
+            d="M 92 320 L 88 200 L 93 20 L 100 8 L 107 20 L 112 200 L 108 320 Z"
+            fill="url(#bladeGrad)"
+            stroke="#475569" strokeWidth="0.5"
           />
-        ))}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line
-            key={`k2-${i}`}
-            x1={124 - i * 4}
-            y1={44}
-            x2={102 + i * 4}
-            y2={70}
-            stroke="#64748b"
-            strokeWidth="0.8"
-            opacity="0.6"
-          />
-        ))}
-        <path
-          d="M 100 38
-             Q 82 110 105 190
-             Q 135 270 210 310
-             Q 275 335 320 310"
-          fill="none"
-          stroke="#e2e8f0"
-          strokeWidth="3"
-          strokeLinecap="round"
-          opacity="0.85"
-          filter="url(#cyanGlow)"
-        />
-      </g>
-
-      {/* ═══ Jagged sword — extended top-right to bottom-left ═══ */}
-      <g filter="url(#orangeGlow)">
-        <path
-          d="M 258 52 L 42 338"
-          fill="none"
-          stroke="#f97316"
-          strokeWidth="6"
-          strokeLinecap="round"
-          opacity="0.35"
-        />
-        <path
-          d="M 258 68
-             L 272 52
-             L 292 72
-             L 168 278
-             L 42 348
-             L 24 328
-             L 148 232
-             L 248 88
-             Z"
-          fill="url(#bladeDark)"
-          stroke="#334155"
-          strokeWidth="1"
-        />
-        <path d="M 272 52 L 262 72 L 278 78 Z" fill="#475569" />
-        <path d="M 252 105 L 238 122 L 254 128 Z" fill="#475569" />
-        <path d="M 228 155 L 212 175 L 230 182 Z" fill="#475569" />
-        <path d="M 200 210 L 182 232 L 202 240 Z" fill="#475569" />
-        <path d="M 168 265 L 148 288 L 170 295 Z" fill="#475569" />
-        <path
-          d="M 292 72 L 168 278 L 42 348"
-          fill="none"
-          stroke="url(#edgeShine)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <rect x="254" y="58" width="28" height="10" rx="2" fill="#1e293b" stroke="#94a3b8" strokeWidth="1.5" />
-        <circle cx="256" cy="60" r="3" fill="#64748b" />
-        <circle cx="280" cy="60" r="3" fill="#64748b" />
-        <circle cx="256" cy="66" r="3" fill="#64748b" />
-        <circle cx="280" cy="66" r="3" fill="#64748b" />
-        <path d="M 262 42 L 288 42 L 284 68 L 268 68 Z" fill="#334155" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line
-            key={`j-${i}`}
-            x1={264 + (i % 2)}
-            y1={44 + i * 4}
-            x2={286 - (i % 2)}
-            y2={46 + i * 4}
-            stroke="#64748b"
-            strokeWidth="0.8"
-            opacity="0.5"
-          />
-        ))}
-        <path
-          d="M 272 38
-             Q 315 28 328 85
-             Q 340 165 295 215
-             Q 250 245 195 225
-             Q 155 205 175 155
-             Q 195 105 248 88
-             Q 268 78 272 38"
-          fill="none"
-          stroke="#94a3b8"
-          strokeWidth="3"
-          strokeLinecap="round"
-          filter="url(#orangeGlow)"
-        />
-        {[
-          [265, 72],
-          [305, 105],
-          [328, 155],
-          [292, 210],
-          [225, 228],
-          [168, 195],
-          [188, 135],
-        ].map(([cx, cy], i) => (
-          <ellipse
-            key={`link-${i}`}
-            cx={cx}
-            cy={cy}
-            rx="5"
-            ry="3"
-            fill="#475569"
-            stroke="#cbd5e1"
-            strokeWidth="0.8"
-            transform={`rotate(${i * 22 - 30} ${cx} ${cy})`}
-          />
-        ))}
-      </g>
-
-      {/* Cross center glow */}
-      <circle cx="180" cy="180" r="14" fill="rgba(249, 115, 22, 0.35)" filter="url(#orangeGlow)" />
-      <circle cx="180" cy="180" r="10" fill="rgba(34, 211, 238, 0.4)" filter="url(#cyanGlow)" />
-      <circle cx="180" cy="180" r="5" fill="#ffffff" opacity="0.6" />
-    </svg>
-  )
-}
+          {/* edge shine */}
+          <line x1="93" y1="20" x2="89" y2="310"
+            stroke="#f8fafc" strokeWidth="1" opacity="0.6"/>
+          {/* tip glow */}
+          <ellipse cx="100" cy="12" rx="4" ry="6"
+            fill="#22d3ee" opacity="0.5" filter="url(#bladeGlow)"/>
+        </g>
+  
+        {/* ── GUARD / RING ── */}
+        <g filter="url(#ringGlow)">
+          {/* ring circle */}
+          <circle cx="100" cy="330" r="52"
+            fill="none" stroke="#94a3b8" strokeWidth="1.5" opacity="0.9"/>
+          <circle cx="100" cy="330" r="52"
+            fill="none" stroke="#22d3ee" strokeWidth="0.5" opacity="0.3"/>
+          {/* guard crosspiece */}
+          <rect x="82" y="316" width="36" height="10" rx="2"
+            fill="#1e293b" stroke="#94a3b8" strokeWidth="1.2"/>
+          <rect x="86" y="318" width="28" height="6" rx="1"
+            fill="#334155"/>
+          {/* ring connector dots */}
+          <circle cx="100" cy="278" r="3" fill="#64748b" stroke="#94a3b8" strokeWidth="0.8"/>
+          <circle cx="100" cy="382" r="3" fill="#64748b" stroke="#94a3b8" strokeWidth="0.8"/>
+          <circle cx="148" cy="330" r="3" fill="#64748b" stroke="#94a3b8" strokeWidth="0.8"/>
+          <circle cx="52" cy="330" r="3" fill="#64748b" stroke="#94a3b8" strokeWidth="0.8"/>
+        </g>
+  
+        {/* ── HANDLE ── */}
+        <g>
+          {/* handle body */}
+          <rect x="91" y="326" width="18" height="110" rx="4"
+            fill="url(#handleGrad)" stroke="#475569" strokeWidth="1"/>
+          {/* wrapping lines */}
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i => (
+            <g key={i}>
+              <line
+                x1="91" y1={336 + i * 8}
+                x2="109" y2={332 + i * 8}
+                stroke="#1e293b" strokeWidth="1.5" opacity="0.8"
+              />
+              <line
+                x1="91" y1={340 + i * 8}
+                x2="109" y2={336 + i * 8}
+                stroke="#64748b" strokeWidth="0.8" opacity="0.5"
+              />
+            </g>
+          ))}
+          {/* pommel */}
+          <ellipse cx="100" cy="438" rx="10" ry="6"
+            fill="#1e293b" stroke="#94a3b8" strokeWidth="1.2"/>
+          <ellipse cx="100" cy="436" rx="6" ry="4"
+            fill="#334155"/>
+        </g>
+  
+        {/* ── CENTER GLOW (where blade meets guard) ── */}
+        <circle cx="100" cy="320" r="6"
+          fill="rgba(34,211,238,0.6)" filter="url(#bladeGlow)"/>
+        <circle cx="100" cy="320" r="3"
+          fill="#ffffff" opacity="0.8"/>
+      </svg>
+    )
+  }
 
 function SwordSkillsArena() {
   return (
@@ -805,16 +700,47 @@ function App() {
 
         <SwordSkillsArena />
 
-        <motion.div
-          {...fadeUp}
-          className="mt-12 mx-auto max-w-md flex items-center gap-4 px-6 py-4 rounded-lg border border-orange-500/25 bg-slate-900/60 backdrop-blur"
-        >
-          <BookOpen className="text-orange-400 shrink-0" />
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-orange-400/70">Certificate</p>
-            <p className="font-semibold">Java Fundamentals</p>
-          </div>
-        </motion.div>
+        <motion.div {...fadeUp} className="mt-12 mx-auto max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+  {/* Java Fundamentals */}
+  <div className="flex items-center gap-4 px-6 py-4 rounded-lg border border-orange-500/25 bg-slate-900/60 backdrop-blur hover:border-orange-500/60 transition-all duration-300">
+    <BookOpen className="text-orange-400 shrink-0" size={22}/>
+    <div>
+      <p className="text-[10px] uppercase tracking-widest text-orange-400/70">Certificate</p>
+      <p className="font-semibold text-sm">Java Fundamentals</p>
+      <p className="text-[10px] text-slate-400 mt-0.5">2024</p>
+    </div>
+  </div>
+
+  {/* Geek Up DevCon */}
+  <div className="flex items-center gap-4 px-6 py-4 rounded-lg border border-orange-500/25 bg-slate-900/60 backdrop-blur hover:border-orange-500/60 transition-all duration-300">
+    <BookOpen className="text-orange-400 shrink-0" size={22}/>
+    <div>
+      <p className="text-[10px] uppercase tracking-widest text-orange-400/70">Event & Certificate</p>
+      <p className="font-semibold text-sm">Geek Up — DEVCON</p>
+      <p className="text-[10px] text-slate-400 mt-0.5">2025</p>
+    </div>
+  </div>
+
+  {/* GDSC Member */}
+  <div className="flex items-center gap-4 px-6 py-4 rounded-lg border border-orange-500/25 bg-slate-900/60 backdrop-blur hover:border-orange-500/60 transition-all duration-300">
+    <BookOpen className="text-orange-400 shrink-0" size={22}/>
+    <div>
+      <p className="text-[10px] uppercase tracking-widest text-orange-400/70">Membership</p>
+      <p className="font-semibold text-sm">GDSC Member</p>
+      <p className="text-[10px] text-slate-400 mt-0.5">2023</p>
+    </div>
+  </div>
+    {/* New Year New Skills */}
+  <div className="flex items-center gap-4 px-6 py-4 rounded-lg border border-orange-500/25 bg-slate-900/60 backdrop-blur hover:border-orange-500/60 transition-all duration-300">
+    <BookOpen className="text-orange-400 shrink-0" size={22}/>
+    <div>
+      <p className="text-[10px] uppercase tracking-widest text-orange-400/70">Workshop</p>
+      <p className="font-semibold text-sm">New Year New Skills: Web Dev Tutorial</p>
+      <p className="text-[10px] text-slate-400 mt-0.5">2024</p>
+    </div>
+  </div>
+</motion.div>
       </section>
 
       <SlashDivider />
